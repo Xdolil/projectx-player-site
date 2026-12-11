@@ -1,0 +1,123 @@
+/* =====================================================================
+   outils.css : fonctions, calculateur, Garde-place, téléchargement, FAQ
+   ===================================================================== */
+/* ---------- Les fonctions ---------- */
+.grille-fonctions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+.fonction {
+  background: var(--blanc); border: var(--bord); border-radius: 20px; box-shadow: var(--ombre-petite); padding: 22px;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.6s; transition-delay: calc(var(--i) * 40ms);
+}
+.fonction:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: var(--ombre); transition-delay: 0s; }
+.fonction-icone {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 12px; font-size: 1.7rem;
+  background: var(--jaune); color: #141414; border: var(--bord); border-radius: 16px; box-shadow: var(--ombre-petite); transform: rotate(-4deg);
+}
+.fonction:nth-child(3n + 2) .fonction-icone { background: var(--orange); transform: rotate(3deg); }
+.fonction:nth-child(3n) .fonction-icone { background: var(--vert); }
+.fonction h3 { margin-bottom: 6px; }
+.fonction p { margin: 0; }
+
+/* ---------- Les addons ---------- */
+#grille-addons .fonction { display: flex; flex-direction: column; }
+.fonction .addon-categorie { margin: 0 0 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.65; }
+.fonction .addon-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; font-size: 0.92rem; font-weight: 600; }
+#grille-addons .addon-liens { margin: auto 0 0; padding-top: 12px; }
+.fonction .addon-liens a { text-decoration: underline; text-underline-offset: 3px; }
+.fonction .addon-liens a:hover { color: var(--orange-texte); }
+.lien-copie { display: inline-flex; align-items: center; gap: 6px; }
+.bouton-copie {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 2px;
+  font: 600 0.74rem "Fredoka", "Segoe UI", sans-serif; color: #141414;
+  background: var(--jaune); border: 2px solid var(--trait); border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--trait); cursor: pointer; white-space: nowrap;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.bouton-copie:hover { background: var(--orange); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--trait); }
+.bouton-copie:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--trait); }
+.bouton-copie .icone { width: 1em; height: 1em; }
+.bouton-copie.copie, .bouton.copie { background: var(--vert); }
+.bouton-copie.echec, .bouton.echec { background: #c1121f; color: #fff; } /* rouge assez sombre pour le texte blanc */
+
+/* ---------- IPTV gratuit ---------- */
+.iptv { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+.iptv-tete { display: flex; align-items: center; gap: 16px; }
+.iptv-tete .fonction-icone { margin: 0; }
+.iptv-tete h3 { font-size: 1.8rem; }
+.iptv-adresse { margin: 6px 0 -6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
+.iptv-lien {
+  display: block; padding: 12px 16px; border: 2px dashed var(--trait); border-radius: 12px;
+  background: var(--creme); font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem;
+  overflow-wrap: anywhere; user-select: all; direction: ltr; text-align: left;
+}
+.iptv-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.iptv .petit-texte { margin: 0; }
+
+/* ---------- Le calculateur de connexion ---------- */
+.curseur-grand { display: grid; gap: 10px; font-family: var(--titre); font-size: 2rem; color: var(--orange-texte); }
+.curseur-grand input { width: 100%; height: 26px; }
+.qualites { display: grid; gap: 16px; }
+.qualite-haut { display: flex; justify-content: space-between; font-size: 1.1rem; }
+.qualite-haut span { font-weight: 600; }
+.qualite.ok .qualite-haut span { color: var(--vert-texte, #0f7a40); }
+.qualite.limite .qualite-haut span { color: var(--orange-texte, #a85500); }
+.qualite.non .qualite-haut span { color: var(--rouge-texte, #c1121f); }
+.jauge { height: 16px; margin: 6px 0 2px; border: var(--bord); border-radius: 99px; background: var(--creme); overflow: hidden; }
+.jauge span { display: block; height: 100%; background: var(--vert); transition: width 0.25s; }
+.qualite.limite .jauge span { background: var(--orange); }
+.qualite.non .jauge span { background: var(--rouge); }
+.qualite small { opacity: 0.8; }
+
+/* ---------- Le Garde-place ---------- */
+.inverse > :first-child { order: 0; }
+.disque { display: flex; height: 64px; margin-bottom: 22px; border: var(--bord); border-radius: 16px; overflow: hidden; background: var(--creme); }
+.disque span { height: 100%; transition: width 0.35s ease; display: grid; place-items: center; font-weight: 600; color: #141414; overflow: hidden; white-space: nowrap; }
+.disque .autres { background: #9aa3b2; }
+.disque .cache { background: var(--orange); border-inline: 3px solid var(--trait); }
+.disque .marge { margin-inline-start: auto; background: repeating-linear-gradient(45deg, var(--vert) 0 10px, #29a964 10px 20px); }
+.garde-message { margin: 16px 0 0; font-weight: 600; color: var(--vert-texte, #0f7a40); }
+.garde-message.serre { color: var(--rouge-texte, #c1121f); }
+
+/* ---------- Téléchargement ---------- */
+.telechargement { max-width: 760px; margin: 0 auto; text-align: center; background: var(--jaune); color: #141414; padding: 40px clamp(20px, 5vw, 48px); }
+.telechargement h2 { margin-bottom: 26px; }
+.telechargement .petit-texte { opacity: 0.9; }
+.telechargement .portable { margin-top: 14px; }
+.etapes { text-align: start; max-width: 520px; margin: 26px auto 10px; padding: 0; list-style: none; counter-reset: etape; display: grid; gap: 12px; }
+.etapes li { counter-increment: etape; display: flex; gap: 12px; align-items: center; font-weight: 600; }
+.etapes li::before {
+  content: counter(etape); flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  font-family: var(--titre); background: var(--blanc); color: var(--noir); border: 3px solid #141414; border-radius: 50%; box-shadow: 2px 2px 0 #141414;
+}
+.securite { margin-top: 26px; }
+.badge-securise {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 16px 5px;
+  font-family: var(--titre); font-size: 1.15rem; letter-spacing: 1px; color: #141414;
+  background: var(--vert); border: 3px solid #141414; border-radius: 999px; box-shadow: 3px 3px 0 #141414; transform: rotate(-2deg);
+}
+.analyses { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.analyse {
+  display: grid; gap: 2px; padding: 14px; text-decoration: none; color: #141414;
+  background: #fffdf5; border: 3px solid #141414; border-radius: 16px; box-shadow: 3px 3px 0 #141414; transition: transform 0.12s;
+}
+a.analyse:hover { transform: translate(-2px, -2px); }
+.analyse b { font-family: var(--titre); font-weight: 400; font-size: 1.2rem; letter-spacing: 1px; }
+.analyse .verdict { font-weight: 600; }
+.analyse.ok .verdict { color: #0f7a40; }
+.analyse.attente .verdict { color: #a85500; }
+.analyse small { opacity: 0.8; }
+.empreinte { margin: 12px 0 0; font-size: 0.8rem; opacity: 0.85; overflow-wrap: anywhere; }
+.empreinte code { font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; }
+@media (max-width: 560px) { .analyses { grid-template-columns: 1fr; } }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 820px; margin: 36px auto 0; display: grid; gap: 14px; }
+.question { background: var(--blanc); border: var(--bord); border-radius: 16px; box-shadow: var(--ombre-petite); }
+.question summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 600; font-size: 1.1rem; display: flex; justify-content: space-between; gap: 12px; }
+.question summary::after { content: "+"; font-family: var(--titre); font-size: 1.5rem; line-height: 1; color: var(--orange-texte); transition: transform 0.2s; }
+.question[open] summary::after { transform: rotate(45deg); }
+.question p { margin: 0; padding: 0 20px 18px; }
+
+/* ---------- Pied de page ---------- */
+.pied { text-align: center; padding: 50px 20px 60px; border-top: var(--bord); background: var(--blanc); }
+.pied img { width: 70px; margin: 0 auto 10px; }
+.pied p { margin: 4px 0; }

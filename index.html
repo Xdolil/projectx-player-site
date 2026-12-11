@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="clair">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProjectX Player — the cartoon player that starts in 1 second</title>
+  <meta name="description" content="ProjectX Player: a Windows player for streaming torrents, IPTV channels and Stremio-compatible addons. 7 MB, 4 languages, smooth 4K. Made by Dolil." />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/base.css?v=19" />
+  <link rel="stylesheet" href="css/hero.css?v=19" />
+  <link rel="stylesheet" href="css/lecteur.css?v=19" />
+  <link rel="stylesheet" href="css/outils.css?v=19" />
+  <link rel="stylesheet" href="css/sombre.css?v=19" />
+</head>
+<body>
+  <!-- ======================= Barre du haut ======================= -->
+  <header class="nav">
+    <a class="marque" href="#haut"><img src="assets/logo.png" alt="" /><span>PROJECT<b>X</b> PLAYER</span></a>
+    <nav class="liens">
+      <a href="#demo" data-t="nav.demo"></a>
+      <a href="#fonctions" data-t="nav.fonctions"></a>
+      <a href="#addons" data-t="nav.addons"></a>
+      <a href="#iptv" data-t="nav.iptv"></a>
+      <a href="#connexion" data-t="nav.connexion"></a>
+      <a href="#faq" data-t="nav.faq"></a>
+    </nav>
+    <select id="langue" class="selecteur" aria-label="Langue" data-t-aria="nav.langue">
+      <option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="ar">AR</option>
+    </select>
+    <button id="theme" class="rond" aria-label="Thème" data-t-aria="nav.theme"><span class="icone" data-icone="lune"></span></button>
+    <a class="bouton bouton-orange" href="#telecharger" data-t="nav.telecharger"></a>
+  </header>
+
+  <main id="haut">
+    <!-- ======================= Accueil ======================= -->
+    <section class="hero">
+      <div class="hero-texte revele">
+        <p class="pastille" data-t="hero.badge"></p>
+        <h1>PROJECT<span class="x">X</span><br />PLAYER</h1>
+        <p class="hero-phrase"><span data-t="hero.phrase"></span> <span id="machine" class="machine"></span></p>
+        <div class="hero-actions">
+          <a class="bouton bouton-orange gros" href="telechargement/ProjectX-Player-Setup.exe" download data-telecharger>
+            <span class="icone" data-icone="importer"></span> <span data-t="hero.telecharger"></span>
+          </a>
+          <a class="bouton bouton-blanc gros" href="#demo"><span class="icone" data-icone="play"></span> <span data-t="hero.demo"></span></a>
+        </div>
+        <p class="petit-texte" data-t="hero.infos"></p>
+      </div>
+      <div class="hero-mascotte revele">
+        <div class="mascotte" id="mascotte">
+          <img src="assets/logo.png" alt="ProjectX" draggable="false" />
+          <span class="oeil" style="left: 27%; top: 23%"><span class="pupille"></span></span>
+          <span class="oeil" style="left: 45%; top: 23%"><span class="pupille"></span></span>
+          <span class="ombre-sol"></span>
+        </div>
+        <p class="bulle-bd" data-t="hero.bulle"></p>
+      </div>
+    </section>
+
+    <!-- ======================= Démo du lecteur ======================= -->
+    <section id="demo" class="section">
+      <h2 class="revele" data-t="demo.titre"></h2>
+      <p class="sous revele" data-t="demo.sous"></p>
+      <div id="lecteur-demo" class="revele"></div>
+    </section>
+
+    <!-- ======================= Les chiffres (mesurés) ======================= -->
+    <section class="section bande-jaune">
+      <div class="chiffres">
+        <div class="chiffre revele"><b data-compte="1" data-suffixe=" s">0</b><span data-t="chiffres.demarrage"></span></div>
+        <div class="chiffre revele"><b data-compte="29.7" data-decimales="1" data-suffixe="">0</b><span data-t="chiffres.4k"></span></div>
+        <div class="chiffre revele"><b data-compte="7" data-suffixe=" Mo">0</b><span data-t="chiffres.taille"></span></div>
+        <div class="chiffre revele"><b data-compte="10" data-suffixe=" Go">0</b><span data-t="chiffres.place"></span></div>
+      </div>
+      <p class="petit-texte centre" data-t="chiffres.note"></p>
+    </section>
+
+    <!-- ======================= Fonctions ======================= -->
+    <section id="fonctions" class="section">
+      <h2 class="revele" data-t="fonctions.titre"></h2>
+      <div id="grille-fonctions" class="grille-fonctions"></div>
+    </section>
+
+    <!-- ======================= Addons ======================= -->
+    <section id="addons" class="section">
+      <h2 class="revele" data-t="addons.titre"></h2>
+      <p class="sous revele" data-t="addons.sous"></p>
+      <div id="grille-addons" class="grille-fonctions"></div>
+      <p class="petit-texte centre" data-t="addons.note"></p>
+    </section>
+
+    <!-- ======================= IPTV gratuit ======================= -->
+    <section id="iptv" class="section">
+      <h2 class="revele" data-t="iptv.titre"></h2>
+      <p class="sous revele" data-t="iptv.sous"></p>
+      <div class="carte iptv revele">
+        <div class="iptv-tete">
+          <span class="fonction-icone"><span class="icone" data-icone="iptv"></span></span>
+          <div>
+            <p class="addon-categorie" data-t="iptv.cat"></p>
+            <h3>IPTV Free</h3>
+          </div>
+        </div>
+        <p data-t="iptv.desc"></p>
+        <p class="iptv-adresse" data-t="iptv.adresse"></p>
+        <code class="iptv-lien">https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8</code>
+        <div class="iptv-actions">
+          <button type="button" class="bouton bouton-orange" data-copie="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8" data-cle-label="iptv.copier" data-cle-fait="iptv.copie" data-cle-echec="addons.copieEchec">
+            <span class="icone" data-icone="coller"></span>
+            <span class="copier-texte" data-t="iptv.copier" aria-live="polite"></span>
+          </button>
+          <a class="bouton bouton-blanc" href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">
+            <span class="icone" data-icone="liens"></span>
+            <span data-t="iptv.github"></span>
+          </a>
+        </div>
+        <p class="petit-texte" data-t="iptv.note"></p>
+      </div>
+    </section>
+
+    <!-- ======================= Ta connexion suffit-elle ? ======================= -->
+    <section id="connexion" class="section deux-colonnes">
+      <div class="revele">
+        <h2 data-t="connexion.titre"></h2>
+        <p class="sous gauche" data-t="connexion.sous"></p>
+        <label class="curseur-grand"><span id="debit-texte">50 Mbit/s</span>
+          <input id="debit" type="range" min="1" max="1000" value="50" />
+        </label>
+      </div>
+      <div id="qualites" class="carte qualites revele"></div>
+    </section>
+
+    <!-- ======================= Garde-place ======================= -->
+    <section id="garde-place" class="section deux-colonnes inverse">
+      <div class="carte revele">
+        <div class="disque" id="disque"><span class="autres"></span><span class="cache"></span><span class="marge"></span></div>
+        <label class="curseur-grand"><span id="libre-texte"></span><input id="libre" type="range" min="2" max="80" value="40" /></label>
+        <p id="garde-message" class="garde-message"></p>
+      </div>
+      <div class="revele">
+        <h2 data-t="garde.titre"></h2>
+        <p class="sous gauche" data-t="garde.sous"></p>
+      </div>
+    </section>
+
+    <!-- ======================= Télécharger ======================= -->
+    <section id="telecharger" class="section">
+      <div class="carte telechargement revele">
+        <div class="mascotte petite rebond"><img src="assets/logo.png" alt="" /></div>
+        <h2 data-t="dl.titre"></h2>
+        <a class="bouton bouton-orange enorme" href="telechargement/ProjectX-Player-Setup.exe" download data-telecharger>
+          <span class="icone" data-icone="importer"></span> <span data-t="dl.bouton"></span>
+        </a>
+        <a class="bouton bouton-blanc portable" href="telechargement/ProjectX-Player-0.1.0-portable.zip" download>
+          <span class="icone" data-icone="importer"></span> <span data-t="dl.portable"></span>
+        </a>
+        <p class="petit-texte" data-t="dl.portableNote"></p>
+        <p id="os-message" class="petit-texte"></p>
+        <ol class="etapes"><li data-t="dl.etape1"></li><li data-t="dl.etape2"></li><li data-t="dl.etape3"></li></ol>
+        <p class="petit-texte" data-t="dl.config"></p>
+        <div id="securite" class="securite"></div>
+      </div>
+    </section>
+
+    <!-- ======================= Questions ======================= -->
+    <section id="faq" class="section">
+      <h2 class="revele" data-t="faq.titre"></h2>
+      <div id="liste-faq" class="faq"></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <img src="assets/logo.png" alt="" />
+    <p data-t="pied.texte"></p>
+    <p class="petit-texte"><span data-t="pied.credits"></span> <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a> · TMDB</p>
+    <p class="petit-texte" data-t="pied.tmdb"></p>
+  </footer>
+
+  <script src="js/textes-fr.js?v=19"></script>
+  <script src="js/textes-en.js?v=19"></script>
+  <script src="js/textes-es.js?v=19"></script>
+  <script src="js/textes-ar.js?v=19"></script>
+  <script src="js/icones-donnees.js?v=19"></script>
+  <script src="js/icones.js?v=19"></script>
+  <script src="js/langue.js?v=19"></script>
+  <script src="js/film.js?v=19"></script>
+  <script src="js/lecteur.js?v=19"></script>
+  <script src="js/outils.js?v=19"></script>
+  <script src="js/securite.js?v=19"></script>
+  <script src="js/page.js?v=19"></script>
+</body>
+</html>

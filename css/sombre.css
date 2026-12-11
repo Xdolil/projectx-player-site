@@ -1,0 +1,37 @@
+/* =====================================================================
+   sombre.css : le « mode cinéma » (le même que dans l'app) + l'arabe
+   On garde l'esprit cartoon (contours épais, jaune, orange) sur un fond
+   de salle obscure. Contrastes repris de l'app (vérifiés WCAG AA).
+   ===================================================================== */
+[data-theme="sombre"] {
+  --creme: #13131b;
+  --blanc: #1f1f2b;
+  --noir: #f4ecd4;
+  --trait: #050507;
+  --ombre: 6px 6px 0 #000;
+  --ombre-petite: 3px 3px 0 #000;
+  --vert-texte: #3ddc84;
+  --rouge-texte: #ff6b6b;
+  --orange-texte: #ffb547;
+  color-scheme: dark;
+}
+[data-theme="sombre"] body { background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1.3px, transparent 1.3px); }
+/* Le logo noir devient clair sur fond sombre (comme dans l'app) */
+[data-theme="sombre"] .marque img,
+[data-theme="sombre"] .pied img,
+[data-theme="sombre"] .hero-mascotte .mascotte img { filter: invert(0.92) sepia(0.25) drop-shadow(0 0 18px rgba(255, 210, 31, 0.35)); }
+[data-theme="sombre"] .mascotte .oeil { border-color: #050507; }
+[data-theme="sombre"] .hero h1 { -webkit-text-stroke-color: #050507; text-shadow: 6px 6px 0 #000, 0 0 40px rgba(255, 159, 28, 0.35); }
+[data-theme="sombre"] .bouton-blanc { color: var(--noir); }
+[data-theme="sombre"] .curseur-grand { color: var(--orange); }
+[data-theme="sombre"] .disque .autres { background: #5a6170; }
+[data-theme="sombre"] .question summary::after { color: var(--orange); }
+[data-theme="sombre"] .nav { background: color-mix(in srgb, #13131b 85%, transparent); }
+
+/* ---------- Arabe : de droite à gauche ---------- */
+[dir="rtl"] .hero h1 { transform: rotate(2deg); }
+[dir="rtl"] .addon-categorie { letter-spacing: 0; }
+[dir="rtl"] .bulle-bd { transform: rotate(-4deg); }
+[dir="rtl"] .lecteur, [dir="rtl"] .lecteur-controles { direction: ltr; } /* un lecteur vidéo reste de gauche à droite */
+[dir="rtl"] .sous-titres { direction: rtl; }
+[dir="rtl"] body { font-family: "Fredoka", "Segoe UI", Tahoma, sans-serif; }

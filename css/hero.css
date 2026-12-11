@@ -1,0 +1,67 @@
+/* =====================================================================
+   hero.css : l'accueil (titre géant + mascotte qui te regarde) et les chiffres
+   ===================================================================== */
+.hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 30px;
+  max-width: 1240px; margin: 0 auto; padding: clamp(40px, 7vw, 90px) clamp(16px, 5vw, 64px) 40px; min-height: calc(100vh - 70px);
+}
+.hero h1 {
+  font-size: clamp(3.6rem, 10vw, 8.2rem); color: var(--jaune);
+  -webkit-text-stroke: 3px #141414; paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #141414; transform: rotate(-2deg);
+}
+.hero h1 .x { color: var(--orange); display: inline-block; animation: tourne-x 6s ease-in-out infinite; }
+@keyframes tourne-x { 0%, 85%, 100% { transform: rotate(0); } 90% { transform: rotate(-14deg) scale(1.15); } 95% { transform: rotate(10deg); } }
+.hero-phrase { font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 600; margin: 22px 0 26px; min-height: 2.2em; }
+.machine { color: var(--orange-texte); border-inline-end: 3px solid currentColor; padding-inline-end: 3px; animation: clignote 0.8s steps(1) infinite; }
+@keyframes clignote { 50% { border-color: transparent; } }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* La mascotte (le logo, avec deux yeux qui suivent la souris) */
+.hero-mascotte { position: relative; display: grid; justify-items: center; }
+.mascotte { position: relative; width: min(420px, 80vw); aspect-ratio: 1; animation: flotte 4s ease-in-out infinite; cursor: pointer; }
+.mascotte img { width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 1; filter: drop-shadow(8px 10px 0 rgba(0, 0, 0, 0.18)); }
+.mascotte .oeil { position: absolute; z-index: 2; width: 15%; aspect-ratio: 1; background: white; border: 3px solid #141414; border-radius: 50%; }
+.mascotte .pupille {
+  position: absolute; left: 50%; top: 50%; width: 45%; aspect-ratio: 1; background: #141414; border-radius: 50%;
+  transform: translate(-50%, -50%); transition: transform 0.05s;
+}
+.mascotte.cligne .oeil { transform: scaleY(0.1); transition: transform 0.08s; }
+.mascotte .ombre-sol { position: absolute; left: 18%; right: 18%; bottom: -6%; height: 9%; border-radius: 50%; background: rgba(0, 0, 0, 0.16); animation: ombre 4s ease-in-out infinite; }
+.mascotte.petite { width: 120px; margin: 0 auto 6px; animation: none; }
+.mascotte.rebond { animation: rebond 1s ease-in-out infinite; }
+@keyframes flotte { 50% { transform: translateY(-16px) rotate(2deg); } }
+@keyframes ombre { 50% { transform: scaleX(0.82); opacity: 0.7; } }
+@keyframes rebond { 50% { transform: translateY(-12px); } }
+.mascotte.saute { animation: saute 0.6s ease-out; }
+@keyframes saute { 30% { transform: translateY(-60px) rotate(-8deg) scale(1.05); } 60% { transform: translateY(0) scale(1.08, 0.92); } }
+
+/* Bulle de BD */
+.bulle-bd {
+  position: absolute; top: 2%; inset-inline-end: 0; max-width: 220px; margin: 0;
+  padding: 12px 16px; background: var(--blanc); border: var(--bord); border-radius: 18px; box-shadow: var(--ombre-petite);
+  font-weight: 600; transform: rotate(4deg); animation: bulle 5s ease-in-out infinite;
+}
+.bulle-bd::after {
+  content: ""; position: absolute; bottom: -14px; inset-inline-start: 30px; width: 22px; height: 22px;
+  background: var(--blanc); border-right: var(--bord); border-bottom: var(--bord); transform: rotate(45deg);
+}
+@keyframes bulle { 50% { transform: rotate(2deg) translateY(-6px); } }
+
+/* ---------- Les chiffres ---------- */
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+.chiffre {
+  background: #fffdf5; border: 3px solid #141414; border-radius: 20px; box-shadow: 6px 6px 0 #141414; /* toujours clair sur la bande jaune */
+  padding: 22px 16px; text-align: center; color: #141414;
+}
+.chiffre:nth-child(even) { transform: rotate(1.5deg); }
+.chiffre:nth-child(odd) { transform: rotate(-1.5deg); }
+.chiffre b { display: block; font-family: var(--titre); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.6rem); color: #a85500; -webkit-text-stroke: 1.5px #141414; } /* carte toujours claire */
+.chiffre span { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; text-align: center; min-height: 0; }
+  .hero-actions { justify-content: center; }
+  .chiffres { grid-template-columns: 1fr 1fr; }
+  .bulle-bd { position: static; transform: none; margin-top: 18px; }
+}
