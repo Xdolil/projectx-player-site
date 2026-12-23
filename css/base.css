@@ -93,6 +93,21 @@ h3 { font-size: 1.35rem; }
 .liens a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 3px; background: var(--orange); transition: right 0.2s; }
 .liens a:hover::after { right: 0; }
 
+/* ---------- Annonce de version ---------- */
+.annonce { background: var(--orange); border-bottom: var(--bord); color: #141414; }
+.annonce p {
+  max-width: 1240px; margin: 0 auto; padding: 9px clamp(16px, 5vw, 64px);
+  text-align: center; font-weight: 600;
+}
+.annonce .badge-annonce {
+  display: inline-block; margin-inline-end: 6px; padding: 2px 9px 1px; background: #141414; color: var(--jaune);
+  border-radius: 999px; font-family: var(--titre); font-size: 0.85rem; letter-spacing: 1px;
+  transform: rotate(-2deg); white-space: nowrap;
+}
+.annonce a { display: inline-block; margin-inline-start: 6px; color: #141414; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.annonce a:hover { color: #fffdf5; }
+[dir="rtl"] .annonce .badge-annonce { transform: rotate(2deg); }
+
 /* ---------- Sections ---------- */
 .section { padding: clamp(60px, 9vw, 110px) clamp(16px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
 .sous { text-align: center; max-width: 720px; margin: 14px auto 36px; font-size: 1.15rem; }
