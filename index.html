@@ -6,11 +6,12 @@
   <title>ProjectX Player — the cartoon player that starts in 1 second</title>
   <meta name="description" content="ProjectX Player: a Windows player for streaming torrents, IPTV channels and Stremio-compatible addons. 7 MB, 4 languages, smooth 4K. Made by Dolil." />
   <link rel="icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" href="css/base.css?v=20" />
-  <link rel="stylesheet" href="css/hero.css?v=20" />
-  <link rel="stylesheet" href="css/lecteur.css?v=20" />
-  <link rel="stylesheet" href="css/outils.css?v=20" />
-  <link rel="stylesheet" href="css/sombre.css?v=20" />
+  <link rel="stylesheet" href="css/base.css?v=21" />
+  <link rel="stylesheet" href="css/hero.css?v=21" />
+  <link rel="stylesheet" href="css/lecteur.css?v=21" />
+  <link rel="stylesheet" href="css/outils.css?v=21" />
+  <link rel="stylesheet" href="css/lanceur.css?v=21" />
+  <link rel="stylesheet" href="css/sombre.css?v=21" />
 </head>
 <body>
   <!-- ======================= Barre du haut ======================= -->
@@ -36,7 +37,7 @@
     <p>
       <span class="badge-annonce" data-t="annonce.badge"></span>
       <span data-t="annonce.texte"></span>
-      <a href="https://github.com/Xdolil/projectx-player/releases/tag/v0.1.0" target="_blank" rel="noopener" data-t="annonce.lien"></a>
+      <a href="#lanceur" data-t="annonce.lien"></a>
     </p>
   </aside>
 
@@ -171,6 +172,32 @@
       </div>
     </section>
 
+    <!-- ======================= Lanceur ======================= -->
+    <section id="lanceur" class="section">
+      <div class="carte lanceur revele">
+        <span class="lanceur-logo"><img src="assets/logo.png" alt="" /></span>
+        <p class="pastille" data-t="lanceur.badge"></p>
+        <h2 data-t="lanceur.titre"></h2>
+        <p class="lanceur-sous" data-t="lanceur.sous"></p>
+        <ul class="lanceur-points">
+          <li data-t="lanceur.point1"></li>
+          <li data-t="lanceur.point2"></li>
+          <li data-t="lanceur.point3"></li>
+        </ul>
+        <div class="lanceur-actions">
+          <a class="bouton bouton-orange gros" href="telechargement/ProjectX-Launcher-Setup.exe" download>
+            <span class="icone" data-icone="importer"></span> <span data-t="lanceur.bouton"></span>
+          </a>
+          <a class="bouton bouton-blanc gros" href="telechargement/ProjectX-Launcher-0.1.0-portable.zip" download>
+            <span class="icone" data-icone="importer"></span> <span data-t="lanceur.portable"></span>
+          </a>
+        </div>
+        <p class="petit-texte" data-t="lanceur.note"></p>
+        <p class="lanceur-hash"><span data-t="lanceur.empreinte"></span> <code id="empreinte-lanceur">9ae55a997f2524999d84b560f61872603e774ff317e302969cfd5959e8a64887</code></p>
+        <a class="lanceur-release" href="https://github.com/Xdolil/projectx-launcher/releases/tag/v0.1.0" target="_blank" rel="noopener" data-t="lanceur.release"></a>
+      </div>
+    </section>
+
     <!-- ======================= Questions ======================= -->
     <section id="faq" class="section">
       <h2 class="revele" data-t="faq.titre"></h2>
@@ -185,17 +212,17 @@
     <p class="petit-texte" data-t="pied.tmdb"></p>
   </footer>
 
-  <script src="js/textes-fr.js?v=20"></script>
-  <script src="js/textes-en.js?v=20"></script>
-  <script src="js/textes-es.js?v=20"></script>
-  <script src="js/textes-ar.js?v=20"></script>
-  <script src="js/icones-donnees.js?v=20"></script>
-  <script src="js/icones.js?v=20"></script>
-  <script src="js/langue.js?v=20"></script>
-  <script src="js/film.js?v=20"></script>
-  <script src="js/lecteur.js?v=20"></script>
-  <script src="js/outils.js?v=20"></script>
-  <script src="js/securite.js?v=20"></script>
-  <script src="js/page.js?v=20"></script>
+  <script src="js/textes-fr.js?v=21"></script>
+  <script src="js/textes-en.js?v=21"></script>
+  <script src="js/textes-es.js?v=21"></script>
+  <script src="js/textes-ar.js?v=21"></script>
+  <script src="js/icones-donnees.js?v=21"></script>
+  <script src="js/icones.js?v=21"></script>
+  <script src="js/langue.js?v=21"></script>
+  <script src="js/film.js?v=21"></script>
+  <script src="js/lecteur.js?v=21"></script>
+  <script src="js/outils.js?v=21"></script>
+  <script src="js/securite.js?v=21"></script>
+  <script src="js/page.js?v=21"></script>
 </body>
 </html>
